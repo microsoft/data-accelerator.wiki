@@ -7,7 +7,6 @@ In this tutorial, you'll learn to:
 # Adding an Azure function
 To set up an Azure function:
  - Open your Flow and go to the Functions Tab
-![function](./tutorials/images/udfsel.PNG)<br/>
  - Select add Azure Function from the Function tab<br/>
 ![function](./tutorials/images/function.PNG)<br/>
  - The Alias will be how to reference the function in the Query tab
@@ -21,6 +20,7 @@ That's it! You can now use the Azure Function in your query using the Alias as s
 Similarly, to set up a user-defined function or UDF:
  - Open your Flow and go to the Functions Tab
  - Select UDF from the drop down in the Function tab.
+![function](./tutorials/images/udfsel.PNG)<br/>
  - You will need to provide following (this example is also included in the home automation sample)
     - an alias (in the example below we use **whoOpened**), 
     - Path to the jar file that implement the jUDF interface.  See an example below.  Note this jar file needs to be uploaded under the default container of the default blob of the Spark cluster.
