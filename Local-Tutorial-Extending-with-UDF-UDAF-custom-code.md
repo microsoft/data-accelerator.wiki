@@ -9,11 +9,12 @@ In this tutorial, you'll learn to:
 To set up a user-defined function or UDF:
  - Open your Flow and go to the Functions Tab
  - Select UDF from the drop down in the Function tab.
+![function](./tutorials/images/udfsel.png)<br/>
  - You will need to provide 
     - an alias, For example 'myUDFFunction'
     - Path to the jar file that implement the jUDF interface. See an example below.  For example:  '/app/myUDF.jar' within the docker container.
     - The class name is the fully qualified path and classname, i.e. datax.sample.udf.UdfHelloWorld
-
+![function](./tutorials/images/udffun.png)<br/>
 ```scala
 package datax.sample.udf
 
@@ -37,9 +38,10 @@ T3 = SELECT
 # Adding a Scala User-Defined Aggregated Function
 To set up a user-defined aggregated function:
  - Open your Flow and go to the Functions Tab
- - Select UDAF from the drop down.  
+ - Select UDAF from the drop down.
+ ![function](./tutorials/images/udafsel.png)<br/>  
  - Similar settings as with UDF need to be provided.  
-
+![function](./tutorials/images/udaffun.png)<br/>
 
 To use the UDAF, you can pass in an array to the UDAF alias:
 
