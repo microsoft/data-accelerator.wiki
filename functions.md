@@ -7,6 +7,7 @@ In this tutorial, you'll learn to:
 # Adding an Azure function
 To set up an Azure function:
  - Open your Flow and go to the Functions Tab
+![function](./tutorials/images/udfsel.PNG)<br/>
  - Select add Azure Function from the Function tab<br/>
 ![function](./tutorials/images/function.PNG)<br/>
  - The Alias will be how to reference the function in the Query tab
@@ -24,7 +25,7 @@ Similarly, to set up a user-defined function or UDF:
     - an alias (in the example below we use **whoOpened**), 
     - Path to the jar file that implement the jUDF interface.  See an example below.  Note this jar file needs to be uploaded under the default container of the default blob of the Spark cluster.
     - The class name is the fully qualified path and classname, i.e. datax.sample.udf.UdfHelloWorld
-
+![function](./tutorials/images/udffun.PNG)<br/>
 ```scala
 package datax.sample.udf
 
@@ -54,9 +55,10 @@ DeviceNotWindowedInputWithNameAndWho = SELECT
 # Adding a Scala User-Defined Aggregated Function
 Similar to UDF, you can set up a UDAF (user-defined aggregated function):
  - Open your Flow and go to the Functions Tab
- - Select UDAF from the drop down.  
+ - Select UDAF from the drop down.
+![function](./tutorials/images/udafsel.PNG)<br/>  
  - Similar settings as with UDF need to be provided.  The jar file also needs to be updated under the default container of the default blob of the Spark cluster
-
+![function](./tutorials/images/udaffun.PNG)<br/>
 To use the UDAF, you can pass in an array to the UDAF alias:
 
 ```sql
