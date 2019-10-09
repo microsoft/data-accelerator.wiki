@@ -51,7 +51,7 @@ Below are the steps to add an image to provide basic authentication for the cont
             docker stop auth
             docker images -a
             ```
-       - This will list all the images on your box. Note the **ImageId** for all images listed where the repository equals msint.azurecr.io/datax/dataxlocal and then run the following command for each of the **ImageId** to remove them from the machine. Also remove the images listed for repository beevelop/nginx-basic-auth and remove them as well:
+       - This will list all the images on your box. Note the **ImageId** for all images listed where the repository equals mcr.microsoft.com/datax/dataxlocal and then run the following command for each of the **ImageId** to remove them from the machine. Also remove the images listed for repository beevelop/nginx-basic-auth and remove them as well:
             ````
             docker image rm <ImageId>  
             ````
