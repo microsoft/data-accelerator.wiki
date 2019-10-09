@@ -45,6 +45,51 @@ OUTPUT DeviceInfo TO myCosmosDB;
 * You can use the full power of SQL and do JOINS, UNIONS, GROUP BYs, etc. Full documentation of [Spark SQL](https://spark.apache.org/sql/). Example of some of the things possible.
 
 ```sql
+    --Example JOIN two tables
+    SELECT DataXProcessedInput.deviceDetails.deviceId,
+           DataXProcessedInput.deviceDetails.deviceType,
+           eventTimeStamp,
+           DataXProcessedInput.deviceDetails.homeId,
+           DataXProcessedInput.deviceDetails.status,
+           myDevicesRefdata.deviceName
+    FROM DataXProcessedInput 
+    JOIN myDevicesRefdata ON DataXProcessedInput.deviceDetails.deviceId = myDevicesRefdata.deviceId 
+    AND DataXProcessedInput.deviceDetails.homeId = myDevicesRefdata.homeId;
+
+    --Example INNER JOIN two tables
+    SELECT * 
+    FROM DeviceInfoTimeWindow
+    INNER JOIN WindowLockStateFiltered ON WindowLockStateFiltered.eventTimeStamp = DeviceInfoTimeWindow.MaxEventTime
+    WHERE DeviceInfoTimeWindow.homeId = 150 
+
+    --Example UNION two data sets
+    SELECT deviceId,
+           deviceType,
+           homeId,
+           eventTimeStamp AS EventTime,
+           status AS Reading
+    FROM   DeviceNotWindowedInputWithName
+    WHERE  homeId = 150
+         AND deviceType = 'GarageDoorLock'
+    UNION ALL
+    SELECT deviceId,
+           deviceType,
+           homeId,
+           EventTime,
+           Reading
+    FROM   eventhub_GarageDoor_status_accumulated
+    WHERE  hour(EventTime) = hour(current_timestamp());
+
+    --Example GROUP BY 
+    SELECT deviceDetails.deviceId,
+           deviceDetails.deviceType,
+           eventTimeStamp,
+           deviceDetails.homeId,
+           deviceDetails.status
+     FROM  DataXProcessedInput 
+           TIMEWINDOW('5 minutes')
+     GROUP BY deviceId, deviceType, eventTimeStamp, homeId, status;
+
     --Example CAST value to another type 
     CAST(Properties.`user.isoptedin` AS Boolean) AS IsOptedIn, 
     CAST(UNIX_TIMESTAMP(_SystemProperties.`x-opt-enqueued-time`, 'EEE MMM dd HH:mm:ss z yyyy') AS TIMESTAMP)  AS     EnqueuedTimeUtc,
