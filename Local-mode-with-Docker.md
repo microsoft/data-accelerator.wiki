@@ -31,6 +31,8 @@ Run Data Accelerator locally by downloading and running docker container. Even t
 * Check out step by [step tutorials]( https://github.com/Microsoft/data-accelerator/wiki/Tutorials) for local mode
 
 # Deployment with Basic Auth
+Below are the steps to add an image to provide basic authentication for the container
+
    - Run the below commands in Powershell on Windows (and approve subsequent elevation request) or in Terminal on Mac
    - Refer to [Nginx readme](https://hub.docker.com/r/beevelop/nginx-basic-auth/) 
         ```
@@ -71,6 +73,8 @@ Run Data Accelerator locally by downloading and running docker container. Even t
     ###### To learn more, see the [tutorial on logs](https://github.com/Microsoft/data-accelerator/wiki/Spark-logs)
 
 # SSH into the docker container
+
+Run the following command to view files in the docker container
    -  ```
       docker exec -it dataxlocal /bin/bash
       ```
