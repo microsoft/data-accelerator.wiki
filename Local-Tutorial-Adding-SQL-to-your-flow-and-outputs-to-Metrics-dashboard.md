@@ -138,6 +138,13 @@ OUTPUT DeviceInfo TO myCosmosDB;
 # Exploring the Query Editor features
  - You can set the theme to the dark theme, or see the code preview to debug issues<br/>
 ![QueryTab](./tutorials/images/querytheme.png) 
+
+     Dark mode example
+     ![QueryTab](./tutorials/images/darkExample.jpg)
+
+     Preview in dark mode example
+     ![QueryTab](./tutorials/images/darkPreviewExample.jpg)
+
  - The Run button lets you query incoming data in line and get results instantly! However, this functionality is only available in a Azure deployment.  See the [Cloud SQL Tutorial](https://github.com/Microsoft/data-accelerator/wiki/Live-query) to learn more.
 
 You can now continue to iterate on your query to add more logic and validate the changes on the Metrics dashboard.
