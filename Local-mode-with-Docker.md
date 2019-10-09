@@ -22,7 +22,7 @@ Run Data Accelerator locally by downloading and running docker container. Even t
             docker stop dataxlocal            
             docker images -a
             ```
-       - This will list all the images on your box. Note the **ImageId** for all images listed where the repository equals msint.azurecr.io/datax/dataxlocal and then run the following command for each of the **ImageId** to remove them from the machine:
+       - This will list all the images on your box. Note the **ImageId** for all images listed where the repository equals mcr.microsoft.com/datax/dataxlocal and then run the following command for each of the **ImageId** to remove them from the machine:
             ````
             docker image rm <ImageId>  
             ````
