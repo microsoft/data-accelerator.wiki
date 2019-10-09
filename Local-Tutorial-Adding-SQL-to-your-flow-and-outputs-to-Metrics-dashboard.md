@@ -80,7 +80,7 @@ OUTPUT DeviceInfo TO myCosmosDB;
     FROM   eventhub_GarageDoor_status_accumulated
     WHERE  hour(EventTime) = hour(current_timestamp());
 
-    --Example GROUP BY 
+    --Example use GROUP BY to divide query results into groups for aggregations on each group 
     SELECT deviceDetails.deviceId,
            deviceDetails.deviceType,
            eventTimeStamp,
