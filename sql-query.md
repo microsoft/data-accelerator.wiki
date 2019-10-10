@@ -61,22 +61,24 @@ OUTPUT DeviceInfo TO myCosmosDB;
     WHERE DeviceInfoTimeWindow.homeId = 150 
 
     --Example UNION two data sets
-    SELECT deviceId,
-           deviceType,
-           homeId,
-           eventTimeStamp AS EventTime,
-           status AS Reading
-    FROM   DeviceNotWindowedInputWithName
-    WHERE  homeId = 150
-         AND deviceType = 'GarageDoorLock'
+    HomeGrarageDoorLockInput = SELECT 
+                        deviceDetails.deviceId,
+                        deviceDetails.deviceType,
+                        eventTimeStamp,
+                        deviceDetails.homeId,
+                        deviceDetails.status
+    FROM   DataXProcessedInput
+    WHERE  deviceDetails.homeId = 150
+         AND deviceDetails.deviceType = 'GarageDoorLock'
     UNION ALL
-    SELECT deviceId,
-           deviceType,
-           homeId,
-           EventTime,
-           Reading
-    FROM   eventhub_GarageDoor_status_accumulated
-    WHERE  hour(EventTime) = hour(current_timestamp());
+    SELECT deviceDetails.deviceId,
+                        deviceDetails.deviceType,
+                        eventTimeStamp,
+                        deviceDetails.homeId,
+                        deviceDetails.status
+    FROM   DataXProcessedInput
+    WHERE deviceDetails.homeId = 87
+         AND deviceDetails.deviceType = 'GarageDoorLock';
 
     --Example use GROUP BY to divide query results into groups for aggregations on each group
     SELECT deviceDetails.deviceId,
