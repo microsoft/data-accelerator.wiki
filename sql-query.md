@@ -43,22 +43,48 @@ OUTPUT DeviceInfo TO myCosmosDB;
 * You can use the full power of SQL and do JOINS, UNIONS, GROUP BYs, etc. Full documentation of [Spark SQL](https://spark.apache.org/sql/). Example of some of the things possible.
 
 ```sql
-    --Example JOIN two tables
-    SELECT DataXProcessedInput.deviceDetails.deviceId,
-           DataXProcessedInput.deviceDetails.deviceType,
-           eventTimeStamp,
-           DataXProcessedInput.deviceDetails.homeId,
-           DataXProcessedInput.deviceDetails.status,
-           myDevicesRefdata.deviceName
-    FROM DataXProcessedInput 
-    JOIN myDevicesRefdata ON DataXProcessedInput.deviceDetails.deviceId = myDevicesRefdata.deviceId 
-    AND DataXProcessedInput.deviceDetails.homeId = myDevicesRefdata.homeId;
+    --Example use GROUP BY to divide query results into groups for aggregations on each group
+    --DataXQuery--
+    DeviceWindowedInput = SELECT 
+                        deviceDetails.deviceId,
+                        deviceDetails.deviceType,
+                        eventTimeStamp,
+                        deviceDetails.homeId,
+                        deviceDetails.status
+                    FROM DataXProcessedInput 
+                    TIMEWINDOW('5 minutes')
+                    GROUP BY deviceId, deviceType, eventTimeStamp, homeId, status;
+
+    --DataXQuery--
+    DeviceInfoTimeWindow = SELECT 
+                    deviceId,
+                    deviceType,
+                    homeId,
+                    MAX(eventTimeStamp) AS MaxEventTime,
+                    MIN(status) AS MinReading,
+                    MAX(status) AS MaxReading
+                FROM DeviceWindowedInput
+                GROUP BY deviceId, deviceType, homeId;
+
+    --DataXQuery--
+    WindowLockStateFiltered = SELECT 
+                                eventTimeStamp,
+                                deviceDetails.deviceId,
+                                deviceDetails.deviceType,
+                                deviceDetails.homeId,
+                                deviceDetails.status
+			    FROM DataXProcessedInput
+			    WHERE deviceDetails.homeId = 150
+				AND deviceDetails.deviceType = 'WindowLock'
+			    GROUP BY eventTimeStamp, deviceId, deviceType, homeId, status;
 
     --Example INNER JOIN two tables
-    SELECT * 
-    FROM DeviceInfoTimeWindow
-    INNER JOIN WindowLockStateFiltered ON WindowLockStateFiltered.eventTimeStamp = DeviceInfoTimeWindow.MaxEventTime
-    WHERE DeviceInfoTimeWindow.homeId = 150 
+    --DataXQuery--
+    WindowLockWindowedFiltered = SELECT *
+				FROM DeviceInfoTimeWindow
+				INNER JOIN WindowLockStateFiltered ON WindowLockStateFiltered.eventTimeStamp = DeviceInfoTimeWindow.MaxEventTime
+			        WHERE DeviceInfoTimeWindow.homeId = 150
+				    AND DeviceInfoTimeWindow.deviceType = 'WindowLock'; 
 
     --Example UNION two data sets
     HomeGrarageDoorLockInput = SELECT 
@@ -67,28 +93,18 @@ OUTPUT DeviceInfo TO myCosmosDB;
                         eventTimeStamp,
                         deviceDetails.homeId,
                         deviceDetails.status
-    FROM   DataXProcessedInput
-    WHERE  deviceDetails.homeId = 150
-         AND deviceDetails.deviceType = 'GarageDoorLock'
-    UNION ALL
-    SELECT deviceDetails.deviceId,
-                        deviceDetails.deviceType,
-                        eventTimeStamp,
-                        deviceDetails.homeId,
-                        deviceDetails.status
-    FROM   DataXProcessedInput
-    WHERE deviceDetails.homeId = 87
-         AND deviceDetails.deviceType = 'GarageDoorLock';
-
-    --Example use GROUP BY to divide query results into groups for aggregations on each group
-    SELECT deviceDetails.deviceId,
-           deviceDetails.deviceType,
-           eventTimeStamp,
-           deviceDetails.homeId,
-           deviceDetails.status
-     FROM  DataXProcessedInput 
-           TIMEWINDOW('5 minutes')
-     GROUP BY deviceId, deviceType, eventTimeStamp, homeId, status;    
+                    FROM   DataXProcessedInput
+                    WHERE  deviceDetails.homeId = 150
+                        AND deviceDetails.deviceType = 'GarageDoorLock'
+                    UNION ALL
+                    SELECT deviceDetails.deviceId,
+                           deviceDetails.deviceType,
+                           eventTimeStamp,
+                           deviceDetails.homeId,
+                           deviceDetails.status
+                    FROM   DataXProcessedInput
+                    WHERE deviceDetails.homeId = 87
+                        AND deviceDetails.deviceType = 'GarageDoorLock';
 
     --Example CAST value to another type 
     CAST(Properties.`user.isoptedin` AS Boolean) AS IsOptedIn, 
