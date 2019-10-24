@@ -2,7 +2,7 @@ Following are the steps to upgrade Data Accelerator components from v1.1 to v1.2
 
 ### Update DataProcessing engine (CP): 
 * Download the new jars
-  * Unpack [Microsoft.DataX.Spark v1.2.0](https://www.nuget.org/packages/Microsoft.DataX.Spark/1.2.0) and copy .jar from lib folder
+  * Unpack [Microsoft.DataX.Spark v1.2.1](https://www.nuget.org/packages/Microsoft.DataX.Spark/1.2.1) and copy .jar from lib folder
   * Upload the .jar into the default storage account (location defaultdx/datax/bin)
 * Update cosmosDb
   * In commons collection, update the document with name ‘DataXDirect’ with following new jars
