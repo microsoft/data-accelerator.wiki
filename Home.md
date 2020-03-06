@@ -14,7 +14,7 @@ Learn how to use [Data Accelerator](data-accelerator) step by step and get start
 
 # Versions
 Here you'll find the list of versions along with what is new with each release and a description of the changes you need to apply to migrate to the new version.  
-* [1.2 - Databricks, Batch, SQL Output support](https://github.com/microsoft/data-accelerator/releases/tag/%23155) - Steps to upgrade existing environment to v1.1 [here](https://github.com/microsoft/data-accelerator/wiki/Upgrade-Existing-Data-Accelerator-Environment-to-v1.2)
+* [1.2 - Databricks, Batch, SQL Output support](https://github.com/microsoft/data-accelerator/releases/tag/%23155) - Steps to upgrade existing environment to v1.2 [here](https://github.com/microsoft/data-accelerator/wiki/Upgrade-Existing-Data-Accelerator-Environment-to-v1.2)
 * [1.1 - Kafka support](https://github.com/microsoft/data-accelerator/releases/tag/1.1) - Steps to upgrade existing environment to v1.1 [here](https://github.com/microsoft/data-accelerator/wiki/Upgrade-Existing-Data-Accelerator-Environment-to-v1.1)
 * [1.0 - Initial release](https://github.com/microsoft/data-accelerator/releases/tag/1.0)
 
