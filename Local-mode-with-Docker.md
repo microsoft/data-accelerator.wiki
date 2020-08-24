@@ -10,6 +10,53 @@ Run Data Accelerator locally by downloading and running docker container. Even t
  - PowerShell (Windows has this by default, Linux users will have to install from [this location](https://docs.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-6)). Mac users can use Terminal which is available by default.
 
 # Deployment
-   - Please contact data-accelerator@microsoft.com for instructions if you would like to deploy Data Accelerator Docker image
+ - To start, run the below commands in Powershell on Windows (and approve subsequent elevation request) or in Terminal on Mac. (This will get the latest Data Accelerator image)
+
+    ```	
+    docker run --rm --name dataxlocal -d -p 127.0.0.1:49080:2020 -p 127.0.0.1:4040:4040 mcr.microsoft.com/datax/dataxlocal:v1	
+    ```	
+
+   - If you want to get the latest docker image, delete the one you have downloaded previously and then run the above command. To delete already downloaded image, follow these steps:	
+
+       - Run these commands (in case you haven't already done so):	
+            ```	
+            docker stop dataxlocal            	
+            docker images -a	
+            ```	
+       - This will list all the images on your box. Note the **ImageId** for all images listed where the repository equals mcr.microsoft.com/datax/dataxlocal and then run the following command for each of the **ImageId** to remove them from the machine:	
+            ````	
+            docker image rm <ImageId>  	
+            ````	
+* Open the portal at: http://localhost:49080/home to start Data Accelerator and create your first Flow and / or checkout the samples	
+
+* Check out step by [step tutorials]( https://github.com/Microsoft/data-accelerator/wiki/Tutorials) for local mode		
+
+# Running a job	
+ - To try out the sample:  Go to http://localhost:49080/config, select "BasicLocal" flow. 	
+ - Make an edit (for example, go to Query tab and enter a space in the editor), then Click ‘Deploy’	
+ - Open the Metric tab and click on your Flow name. You should see your 2 default metrics which exist for all flows by default.	
+**Note**: Currently running only 1 job at a time is supported for the local scenario. You can control which job to run, by clicking on “Jobs” tab and starting/stopping jobs to run.	
+
+# Logs	
+ - **To view Spark job logs for checking job execution or for diagnosing issues, run the following command**	
+    ```	
+    docker logs --tail 1000 dataxlocal	
+    ```	
+    ###### To learn more, see the [tutorial on logs](https://github.com/Microsoft/data-accelerator/wiki/Spark-logs)	
+
+# SSH into the docker container	
+
+Run the following command to view files in the docker container	
+   -  ```	
+      docker exec -it dataxlocal /bin/bash	
+      ```	
+
+# Stopping the docker container and cleaning images	
+ - When finished with the container, run the following stop the container to free up used resources.	
+    ```	
+    docker stop dataxlocal		
+    ```	
+    ###### See the [FAQ](https://github.com/Microsoft/data-accelerator/wiki/FAQ#cleaning-up) to learn more how to remove all the dangling images.
+
 # FAQ and troubleshooting:
  - Please refer to the [FAQ](https://github.com/Microsoft/data-accelerator/wiki/FAQ).  
